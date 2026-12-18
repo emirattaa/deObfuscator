@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luau Beautifier &amp; Deobfuscator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">{ }</div>
+      <div>
+        <h1>Luau Beautifier</h1>
+        <p class="subtitle">Matematiksel sadeleştirme, Bitwise/MBA çözümü ve okunabilir kod biçimlendirme</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnSample" class="btn btn-ghost" type="button">Örnek Kod Yükle</button>
+      <label class="btn btn-ghost file-btn">
+        Dosya Aç (.luau / .lua)
+        <input id="fileInput" type="file" accept=".lua,.luau,.txt" hidden />
+      </label>
+      <button id="btnClear" class="btn btn-ghost" type="button">Temizle</button>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Dönüştürme Seçenekleri">
+    <div class="options-group">
+      <label class="toggle">
+        <input id="optMath" type="checkbox" checked />
+        <span>Matematik Sadeleştir</span>
+      </label>
+      <label class="toggle">
+        <input id="optBitwise" type="checkbox" checked />
+        <span>Bitwise / MBA Çöz</span>
+      </label>
+      <label class="toggle">
+        <input id="optStrings" type="checkbox" checked />
+        <span>String Escape Çöz</span>
+      </label>
+      <label class="toggle">
+        <input id="optKeys" type="checkbox" checked />
+        <span>t["k"] → t.k</span>
+      </label>
+      <label class="toggle">
+        <input id="optRename" type="checkbox" />
+        <span>Il1 Değişkenleri Adlandır</span>
+      </label>
+      <label class="select-wrap">
+        <span>Girinti:</span>
+        <select id="optIndent">
+          <option value="4" selected>4 Boşluk</option>
+          <option value="2">2 Boşluk</option>
+          <option value="tab">Tab</option>
+        </select>
+      </label>
+    </div>
+    <div class="run-group">
+      <label class="toggle">
+        <input id="optLive" type="checkbox" />
+        <span>Canlı Mod</span>
+      </label>
+      <button id="btnBeautify" class="btn btn-primary" type="button">Güzelleştir</button>
+    </div>
+  </section>
+
+  <section class="stats-bar" aria-live="polite">
+    <div class="stat"><span class="stat-label">Matematik:</span> <strong id="statMath">0</strong></div>
+    <div class="stat"><span class="stat-label">Bitwise/MBA:</span> <strong id="statBitwise">0</strong></div>
+    <div class="stat"><span class="stat-label">String Çözüldü:</span> <strong id="statStrings">0</strong></div>
+    <div class="stat"><span class="stat-label">Tablo Erişimi:</span> <strong id="statKeys">0</strong></div>
+    <div class="stat"><span class="stat-label">Değişken:</span> <strong id="statVars">0</strong></div>
+    <div class="stat"><span class="stat-label">Satır:</span> <strong id="statLines">0 → 0</strong></div>
+    <div class="stat"><span class="stat-label">Süre:</span> <strong id="statTime">0 ms</strong></div>
+  </section>
+
+  <main class="workspace" id="dropZone">
+    <div class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Girdi (Obfuscated / Ham Luau)</span>
+        <span class="pane-meta" id="inputMeta">0 karakter</span>
+      </div>
+      <textarea
+        id="inputCode"
+        class="code-editor"
+        spellcheck="false"
+        placeholder="Luau / Lua kodunu buraya yapıştır ya da .luau / .txt dosyasını sürükleyip bırak..."
+      ></textarea>
+    </div>
+
+    <div class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Çıktı (Okunabilir Luau)</span>
+        <div class="pane-actions">
+          <label class="toggle small-toggle">
+            <input id="optHighlight" type="checkbox" checked />
+            <span>Renklendir</span>
+          </label>
+          <button id="btnCopy" class="btn btn-sm" type="button">Kopyala</button>
+          <button id="btnDownload" class="btn btn-sm" type="button">İndir (.luau)</button>
+        </div>
+      </div>
+      <pre id="outputHighlight" class="code-output"><code id="outputCodeEl"></code></pre>
+      <textarea
+        id="outputRaw"
+        class="code-editor hidden"
+        readonly
+        spellcheck="false"
+        placeholder="Güzelleştirilmiş kod burada görünecek..."
+      ></textarea>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="beautifier.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
